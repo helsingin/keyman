@@ -25,6 +25,9 @@ func main() {
 }
 
 func run() error {
+	if len(os.Args) > 1 && os.Args[1] == "piv" {
+		return runPIV(os.Args[2:])
+	}
 	modulePath := flag.String("module", envDefault("PKCS11_MODULE_PATH", ""), "PKCS#11 module path")
 	tokenLabel := flag.String("token", envDefault("PKCS11_TOKEN_LABEL", "KEYMAN"), "PKCS#11 token label")
 	pin := flag.String("pin", envDefault("PKCS11_PIN", ""), "PKCS#11 user PIN")

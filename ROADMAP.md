@@ -1,5 +1,19 @@
 # Roadmap
 
+## v1.0.0 release baseline
+
+The documented PKCS#11 and native YubiKey PIV APIs, CLI, local HTTP API, and
+management console form the v1.0.0 release baseline. PIV now includes named
+inventory, P-384 provisioning/import, signing, CSRs, certificate lifecycle,
+rotation, attestation, credential recovery, and explicit firmware-aware
+administration. Its [physical qualification record](piv/testdata/qualification-5.4.3.json)
+covers a YubiKey 5C NFC on firmware 5.4.3 and macOS arm64.
+
+Remaining qualification work includes a physical firmware-5.7+ device for
+individual-key deletion, other operating systems/device variants, and deliberate
+power-loss/disconnect scenarios. These are compatibility expansions, not claims
+made by the v1.0.0 hardware record.
+
 ## Near-Term
 
 - Add OpenSSL interoperability examples for inspecting generated certificates and validating PKCS#11-backed TLS material.
@@ -34,7 +48,7 @@ Out of scope for the initial TPM2 track:
 
 ## Stability Criteria
 
-Before tagging a stable release:
+Maintain these release criteria:
 
 - keep private key material non-extractable by default
 - keep integration tests repeatable with SoftHSM
@@ -48,4 +62,5 @@ The v0.6.1 GitHub release and tag were removed on 27 November 2026. Its M1
 implementation was reverted locally to the v0.6.0 token implementation while
 the shared application roadmap was corrected around OpenBao. The v0.6.0
 SLH-DSA support remains. Do not reuse v0.6.1: existing Go module caches may
-retain it. The next release, when requested, must use a fresh patch version.
+retain it. The earlier plan for a fresh patch release was superseded by the explicitly
+requested v1.0.0 release. v0.6.1 must still never be reused.

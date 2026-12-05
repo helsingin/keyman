@@ -1,11 +1,12 @@
 # Features
 
-`keyman` provides PKCS#11-backed key lifecycle operations and TPM2 exercises in Go. The project focuses on concrete secure-key workflows: HSM key generation, non-extractable private keys, key rotation, certificate creation, certificate object storage, TLS signing with an HSM-backed private key, TPM2 PCR inspection, TPM signing, and seal/unseal flows.
+`keyman` v1.0.0 provides PKCS#11 and YubiKey PIV key lifecycle operations, plus TPM2 exercises in Go. The project focuses on concrete secure-key workflows: HSM key generation, non-extractable private keys, key rotation, certificate creation, certificate object storage, TLS signing with an HSM-backed private key, TPM2 PCR inspection, TPM signing, and seal/unseal flows.
 
 | Area | Current Support |
 | --- | --- |
+| YubiKey PIV | Native PC/SC discovery, P-384 generation/import, named inventory and rotation history, signing, CSRs, certificate lifecycle, verified attestation, PIN/PUK recovery and management-key rotation, explicit reset, firmware-gated deletion; shared CLI/API/console; firmware 5.3+ |
 | Go API | Backend-neutral `keyring.Manager`, PKCS#11 implementation, CLI, HTTP API, unit tests, integration tests |
-| Management console | BlueprintJS TypeScript console for PKCS#11 session login, key inventory, key rotation, certificate issuance, TPM2 status, PCR reads, and lifecycle runs |
+| Management console | BlueprintJS TypeScript console for PKCS#11 session login, key inventory, key rotation, certificate issuance, native YubiKey PIV lifecycle, TPM2 status, PCR reads, and lifecycle runs |
 | PKI | Self-signed X.509 certificate creation using an HSM-resident private key |
 | Certificates | PKCS#11 certificate object storage with subject, issuer, serial, key ID, and DER value attributes |
 | Key management | AES-256-GCM, RSA-4096, ECDSA P-256, and ML-DSA-65 key creation with metadata and versioning |
@@ -54,6 +55,8 @@ The TPM2 console demo runs this flow against `swtpm` or another configured TCTI:
 - `pkcs11/sign.go`: RSA/ECDSA/ML-DSA-65 signing plus `crypto.Signer`
 - `pkcs11/certificate.go`: certificate creation and PKCS#11 object storage
 - `pkcs11/certificates.go`: certificate inventory
+- `piv/`: native YubiKey PIV lifecycle and qualification suites
+- `PIV.md`: setup, API/CLI operations, and physical qualification limits
 - `tpm2/client.go`: TPM2 command adapter
 - `cmd/keymand/main.go`: HTTP API and static console server
 - `web/src/App.tsx`: management console

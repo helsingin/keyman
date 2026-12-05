@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { PIVPage } from './PIVPage'
 import type { ChangeEvent, ComponentProps, FormEvent, ReactNode } from 'react'
 import {
   Button,
@@ -26,7 +27,7 @@ import {
   TPM2Status,
 } from './lib/api'
 
-type Page = 'overview' | 'create' | 'keys' | 'certs' | 'proof'
+type Page = 'overview' | 'create' | 'keys' | 'certs' | 'proof' | 'piv'
 type Workspace = 'hsm' | 'tpm'
 type AssetKind = 'ssh' | 'tls' | 'disk' | 'vpn' | 'code'
 type BackendChoice = 'hsm' | 'tpm'
@@ -66,7 +67,7 @@ const keyTypes: Array<{ label: string; value: KeyType }> = [
   { label: 'Encryption key (AES-256-GCM)', value: 'aes-256-gcm' },
   { label: 'Signing key (RSA-4096)', value: 'rsa-4096' },
   { label: 'Signing key (ML-DSA-65)', value: 'ml-dsa-65' },
-  { label: 'Signing key (ECDSA P-256)', value: 'ecdsa-p256' },
+  { label: 'Signing key (ECDSA P-256, legacy compatibility)', value: 'ecdsa-p256' },
 ]
 
 const assetDefinitions: AssetDefinition[] = [
@@ -599,7 +600,7 @@ export function App() {
             <h1>KeyMan</h1>
           </div>
         </div>
-        {hsmReady ? (
+        {page === 'piv' ? null : hsmReady ? (
           <div className="hsm-actions">
             <Button icon="log-out" loading={busy} onClick={() => void disconnect()}>
               Lock HSM Token
@@ -619,16 +620,17 @@ export function App() {
             </Button>
           </form>
         )}
-        <div className="hsm-telemetry">
+        {page !== 'piv' && <div className="hsm-telemetry">
           <StatusTag ready={hsmReady} readyLabel="Token unlocked" waitingLabel="Token locked" />
           <StatusTag ready={tpmReady} readyLabel="Trust ready" waitingLabel="Trust offline" />
           <Tag minimal>{totalKeyCount} keys</Tag>
           <Tag minimal>{totalCertificateCount} certificates</Tag>
-        </div>
+        </div>}
       </header>
 
       <main className="hsm-main">
         <PrimaryNav page={page} setPage={changePage} />
+        {page === 'piv' ? <PIVPage /> : null}
 
         {error ? (
           <Callout intent="danger" icon="warning-sign" title="Operation failed">
@@ -767,6 +769,7 @@ function PrimaryNav(props: { page: Page; setPage: (page: Page) => void }) {
     { page: 'create', label: 'Create', icon: 'endorsed', detail: 'Guided setup' },
     { page: 'keys', label: 'My Keys', icon: 'key', detail: 'Inventory' },
     { page: 'certs', label: 'My Certs', icon: 'document', detail: 'Certificates' },
+    { page: 'piv', label: 'YubiKey', icon: 'key', detail: 'PIV hardware' },
     { page: 'proof', label: 'Proof', icon: 'shield', detail: 'Technical evidence' },
   ]
 

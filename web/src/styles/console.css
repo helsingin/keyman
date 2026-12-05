@@ -91,7 +91,7 @@
 
 .primary-nav {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -1346,3 +1346,12 @@
     grid-column: auto;
   }
 }
+
+.piv-panel { display: grid; gap: 20px; }
+.piv-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.piv-heading h2 { margin: 6px 0 0; }
+.piv-devices { display: flex; gap: 12px; flex-wrap: wrap; }
+.piv-forms { display: grid; gap: 12px; border-top: 1px solid var(--border); padding-top: 20px; }
+.piv-forms > .bp6-button { justify-self: start; }
+.piv-panel pre, .piv-facts code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.piv-panel textarea { font-family: monospace; }

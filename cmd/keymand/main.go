@@ -29,6 +29,8 @@ import (
 )
 
 type config struct {
+	PIVEnabled       bool
+	PIVState         string
 	Addr             string
 	StaticDir        string
 	ModulePath       string
@@ -40,6 +42,7 @@ type config struct {
 }
 
 type server struct {
+	pivMu     sync.Mutex
 	cfg       config
 	startedAt time.Time
 
@@ -141,6 +144,7 @@ func run() error {
 	defer s.close()
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("/api/piv/", s.handlePIV)
 	mux.HandleFunc("/api/health", s.handleHealth)
 	mux.HandleFunc("/api/session", s.handleSession)
 	mux.HandleFunc("/api/keys", s.handleKeys)
@@ -167,6 +171,8 @@ func run() error {
 }
 
 func parseConfig() (config, error) {
+	pivState := flag.String("piv-state", "", "local PIV key catalog path (defaults to user config directory)")
+	pivEnabled := flag.Bool("piv", false, "enable local YubiKey PIV operations (loopback clients only)")
 	addr := flag.String("addr", envDefault("KEYMAN_ADDR", ":8080"), "HTTP listen address")
 	staticDir := flag.String("static", envDefault("KEYMAN_STATIC_DIR", "web/dist"), "compiled management console directory")
 	modulePath := flag.String("module", envDefault("PKCS11_MODULE_PATH", ""), "PKCS#11 module path")
@@ -182,6 +188,8 @@ func parseConfig() (config, error) {
 		return config{}, err
 	}
 	return config{
+		PIVEnabled:       *pivEnabled,
+		PIVState:         *pivState,
 		Addr:             *addr,
 		StaticDir:        *staticDir,
 		ModulePath:       strings.TrimSpace(*modulePath),

@@ -19,7 +19,9 @@ COPY web/ ./
 RUN --mount=type=cache,target=/root/.cache/node/corepack \
     pnpm build
 
-FROM golang:1.24-bookworm AS go-build
+FROM golang:1.25-bookworm AS go-build
+
+RUN apt-get update && apt-get install -y --no-install-recommends libpcsclite-dev pkg-config && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -39,7 +41,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
-    opensc \
+    opensc libpcsclite1 \
     libssl3t64 libsqlite3-0 \
     swtpm \
     tpm2-tools

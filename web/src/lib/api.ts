@@ -97,6 +97,41 @@ export interface ConnectRequest {
   pin: string
 }
 
+export interface PIVDevice {
+  reader: string
+  serial: number
+  firmware: string
+  error?: string
+}
+
+export interface PIVSlot {
+  name?: string
+  certificateSubject?: string
+  certificateIssuer?: string
+  certificateNotBefore?: string
+  certificateNotAfter?: string
+  certificateFingerprint?: string
+  slot: string
+  occupied: boolean
+  algorithm?: string
+  fingerprint?: string
+  publicKeyPem?: string
+  pinPolicy?: string
+  touchPolicy?: string
+  origin?: string
+  certificatePem?: string
+  certificateMatches: boolean
+}
+
+export interface PIVInventory {
+  device: PIVDevice
+  defaultAlgorithm: string
+  snapshot: string
+  capabilities: { deleteKey: boolean; aesManagement: boolean }
+  security?: { pinDefault: boolean; pukDefault: boolean; managementKeyDefault: boolean; pinRetries: number; pukRetries: number; managementAlgorithm: string }
+  slots: PIVSlot[]
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
     ...init,
@@ -121,7 +156,22 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>
 }
 
+export type PIVAdminRequest = { action: string; slot?: string; fingerprint?: string; certificateFingerprint?: string; name?: string; destination?: string; managementKey?: string; newManagementKey?: string; currentCode?: string; newCode?: string; privateKeyPem?: string; acknowledgeImport?: boolean; confirmation?: string; snapshot?: string }
+
 export const api = {
+  pivAdmin: (serial: number, body: PIVAdminRequest) => request<unknown>(`/api/piv/devices/${serial}/admin`, { method: 'POST', body: JSON.stringify(body) }),
+  pivDevices: () => request<PIVDevice[]>('/api/piv/devices'),
+  pivInspect: (serial: number) => request<PIVInventory>(`/api/piv/devices/${serial}`),
+  pivGenerate: (serial: number, slot: string, managementKey: string) =>
+    request<PIVSlot>(`/api/piv/devices/${serial}/keys`, {
+      method: 'POST', body: JSON.stringify({ slot, managementKey, algorithm: 'ecdsa-p384', pinPolicy: 'always', touchPolicy: 'always' }),
+    }),
+  pivCSR: (serial: number, body: { slot: string; fingerprint: string; pin: string; commonName: string; dnsNames: string[] }) =>
+    request<{ pem: string }>(`/api/piv/devices/${serial}/csr`, { method: 'POST', body: JSON.stringify(body) }),
+  pivSign: (serial: number, body: { slot: string; fingerprint: string; pin: string; digestBase64: string }) =>
+    request<{ signatureBase64: string }>(`/api/piv/devices/${serial}/sign`, { method: 'POST', body: JSON.stringify(body) }),
+  pivImport: (serial: number, body: { slot: string; fingerprint: string; managementKey: string; pem: string }) =>
+    request<{ slot: string }>(`/api/piv/devices/${serial}/certificates`, { method: 'POST', body: JSON.stringify(body) }),
   health: () => request<Health>('/api/health'),
   connect: (body: ConnectRequest) =>
     request<Health>('/api/session', {

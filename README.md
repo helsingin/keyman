@@ -1,5 +1,8 @@
 # keyman
 
+Current release: **v1.0.0**. Install the Go library with
+`go get github.com/helsingin/keyman@v1.0.0`.
+
 Private keys are often the most important security boundary in a system, but
 many development and integration workflows still treat them as ordinary files.
 That creates a gap between how PKI is demonstrated and how production systems
@@ -12,7 +15,15 @@ does not get to copy the private key material out into a local file.
 
 `keyman` is a Go and TypeScript sandbox for that model. It provides a
 management console, HTTP API, CLI, and Go library for creating and exercising
-protected keys through PKCS#11/HSM and TPM 2.0 backends.
+protected keys through PKCS#11/HSM, YubiKey PIV, and TPM 2.0 backends.
+
+The [YubiKey PIV backend](PIV.md) adds device and slot inspection, on-device
+P-384 generation, signing, CSRs, certificate lifecycle, named inventory,
+rotation, attestation, private-key import, credential recovery, and explicit
+firmware-aware deletion/reset controls. New PIV keys default to P-384 with PIN
+and touch required. P-256 is retained for inventory
+compatibility, not provisioned by this integration. P-384 is a transitional
+classical algorithm, not post-quantum protection.
 
 The default demo image runs everything in one container: the Go API, the
 BlueprintJS management console, SoftHSM for PKCS#11, and `swtpm` for TPM 2.0.
@@ -84,6 +95,9 @@ Run the regular Go test suite:
 ```bash
 make test
 ```
+
+Native builds require Go 1.25 or later and CGO. macOS includes the PC/SC
+framework. Linux builds also need `libpcsclite-dev` and `pkg-config`.
 
 Build the web console and server binary:
 
@@ -214,6 +228,30 @@ than low-level library options.
 
 The HSM token is unlocked from one place in the top bar. The PIN is kept only in
 server process memory for the active session.
+
+The **YubiKey** tab uses separate, per-operation PIV credentials. Start the
+native server with `-addr 127.0.0.1:8080 -piv` to enable local hardware access;
+see [PIV setup, CLI commands, and API routes](PIV.md).
+
+### Native YubiKey quick start
+
+Build the console and native server, then enable PIV on loopback:
+
+```bash
+make build
+./bin/keymand -addr 127.0.0.1:8080 -static web/dist -piv
+```
+
+Open the **YubiKey** tab to inspect the device and manage PIV keys. For CLI
+inspection, run `go run ./cmd/keyman piv devices`. Firmware 5.3+ is required;
+AES management-key rotation needs 5.4+, and individual private-key deletion
+needs 5.7+. The container demo does not pass through the host's USB reader.
+
+The PIV backend completed a 16-check destructive physical qualification on a
+YubiKey 5C NFC running firmware 5.4.3. See the [qualification record](piv/testdata/qualification-5.4.3.json)
+and [test procedure and limits](PIV.md#verification). Individual-key deletion on
+5.7+, other device/OS combinations, and power-loss behavior are not physically
+qualified by that run. P-384 remains classical, not post-quantum cryptography.
 
 ## Key and Certificate Workflows
 
@@ -543,6 +581,8 @@ while keeping private key material inside the backend boundary.
 - `pkcs11/certificate.go`: certificate creation, CSR creation, and import.
 - `pkcs11/certificates.go`: certificate inventory.
 - `pkcs11/tls.go`: managed TLS certificate loading.
+- `piv/`: native YubiKey PIV backend, local catalog, and hardware qualification.
+- `PIV.md`: provisioning, CLI/API operations, recovery, and device compatibility.
 - `tpm2/`: TPM2 command adapter.
 - `cmd/keyman/main.go`: CLI lifecycle demo.
 - `cmd/keymand/main.go`: HTTP API and static console server.
@@ -553,7 +593,14 @@ while keeping private key material inside the backend boundary.
 
 ## Release numbering
 
-Use the next patch version for a small compatible change, including a single added token operation. Reserve minor releases for substantial new capabilities.
+v1.0.0 establishes the first stable release line for the documented Go APIs and
+local workflows. The v0.6.1 milestone remains withdrawn and retracted; do not
+reuse its version. The next-release patch plan was superseded by v1.0.0.
+
+Use patch versions for compatible fixes, minor versions for compatible feature
+additions, and a new major version for incompatible public Go API changes.
+Hardware compatibility and physical qualification remain explicitly scoped to
+the devices, firmware, and operating systems recorded in the documentation.
 
 ## Verification
 

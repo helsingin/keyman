@@ -1,0 +1,491 @@
+{
+  "device": {
+    "reader": "Yubico YubiKey OTP+FIDO+CCID",
+    "serial": 20492969,
+    "firmware": "5.4.3"
+  },
+  "started": "2026-12-05T07:28:23.936098Z",
+  "completed": "2026-12-05T07:28:38.893032Z",
+  "passed": true,
+  "initial": {
+    "device": {
+      "reader": "Yubico YubiKey OTP+FIDO+CCID",
+      "serial": 20492969,
+      "firmware": "5.4.3"
+    },
+    "defaultAlgorithm": "ecdsa-p384",
+    "slots": [
+      {
+        "slot": "9a",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "9c",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "9d",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "9e",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "82",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "83",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "84",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "85",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "86",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "87",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "88",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "89",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8a",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8b",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8c",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8d",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8e",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8f",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "90",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "91",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "92",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "93",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "94",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "95",
+        "occupied": false,
+        "certificateMatches": false
+      }
+    ],
+    "snapshot": "2c8cf2c079ef04763ab557e1b6c58b4ff46b1bdc91755b77e4e7bc2801fff8e9",
+    "capabilities": {
+      "deleteKey": false,
+      "aesManagement": true
+    }
+  },
+  "initialSecurity": {
+    "pinDefault": true,
+    "pukDefault": true,
+    "managementKeyDefault": true,
+    "pinRetries": 3,
+    "pukRetries": 3,
+    "managementAlgorithm": "3DES"
+  },
+  "checks": [
+    {
+      "name": "PIN change, old PIN rejection, and correct PIN retry restoration",
+      "at": "2026-12-05T07:28:24.031116Z",
+      "evidence": {
+        "pinDefault": false,
+        "pukDefault": true,
+        "managementKeyDefault": true,
+        "pinRetries": 3,
+        "pukRetries": 3,
+        "managementAlgorithm": "3DES"
+      }
+    },
+    {
+      "name": "PUK change, old PUK rejection, and correct PUK retry restoration",
+      "at": "2026-12-05T07:28:24.089495Z",
+      "evidence": {
+        "pinDefault": false,
+        "pukDefault": false,
+        "managementKeyDefault": true,
+        "pinRetries": 3,
+        "pukRetries": 3,
+        "managementAlgorithm": "3DES"
+      }
+    },
+    {
+      "name": "AES-256 management rotation, old/wrong key rejection, original touch policy preserved",
+      "at": "2026-12-05T07:28:24.184694Z",
+      "evidence": {
+        "pinDefault": false,
+        "pukDefault": false,
+        "managementKeyDefault": false,
+        "pinRetries": 3,
+        "pukRetries": 3,
+        "managementAlgorithm": "AES-256"
+      }
+    },
+    {
+      "name": "Rotation generated a distinct successor and preserved source key/certificate",
+      "at": "2026-12-05T07:28:25.221462Z",
+      "evidence": {
+        "source": {
+          "slot": "82",
+          "occupied": true,
+          "algorithm": "ecdsa-p384",
+          "fingerprint": "9dc6880b3403ff049edd01ff861eab9b25d6344d73beab3db94f361ce73a847f",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEDgaO64QfVcQNkcP/gZYBSZw04dr+p4qQ\niLOyzFu5Od6iEOflZelsq3X+5HYQ6AJMxFZ+AWCxSMi5CIlep5HfIervCjKA4YQ1\nWzqXvcpGXsIU6b8ZiGOOpX8um+i7dbG9\n-----END PUBLIC KEY-----\n",
+          "pinPolicy": "always",
+          "touchPolicy": "always",
+          "origin": "generated",
+          "certificatePem": "-----BEGIN CERTIFICATE-----\nMIIBkTCCARegAwIBAgIIGO5K8gIN1qgwCgYIKoZIzj0EAwMwJjEkMCIGA1UEAxMb\na2V5bWFuLXF1YWxpZmljYXRpb24tc291cmNlMB4XDTI2MTIwNTA3MjcyNFoXDTI2\nMTIwNTA4MjgyNFowJjEkMCIGA1UEAxMba2V5bWFuLXF1YWxpZmljYXRpb24tc291\ncmNlMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEDgaO64QfVcQNkcP/gZYBSZw04dr+\np4qQiLOyzFu5Od6iEOflZelsq3X+5HYQ6AJMxFZ+AWCxSMi5CIlep5HfIervCjKA\n4YQ1WzqXvcpGXsIU6b8ZiGOOpX8um+i7dbG9oxIwEDAOBgNVHQ8BAf8EBAMCB4Aw\nCgYIKoZIzj0EAwMDaAAwZQIxALk8KoGefZUXQYGEr7qPJ3a1OW4AMB83QT+cgKvq\nGzndncL9FokbWiGVzPWUZu/lcAIwB6ZSJIicrn0ZteaY9tG4DJHT7vyNdDMnuGEB\nctaHzYAhwFlX/DVCvIFDG6QrACJY\n-----END CERTIFICATE-----\n",
+          "certificateSubject": "CN=keyman-qualification-source",
+          "certificateIssuer": "CN=keyman-qualification-source",
+          "certificateNotBefore": "2026-12-05T07:27:24Z",
+          "certificateNotAfter": "2026-12-05T08:28:24Z",
+          "certificateFingerprint": "bbb9031d5d37ff8a4a6c0bbd6aeebb7e5eca1b5dbfc96bfcb8330175d8a10867",
+          "certificateMatches": true
+        },
+        "successor": {
+          "slot": "83",
+          "occupied": true,
+          "algorithm": "ecdsa-p384",
+          "fingerprint": "754efe8343f13e52e883ce0f640405cd81932c6f137e71f4989a6ca5621f2912",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEWtNxUDU18xP96mmlAfOvQO1h5j6+pcVj\navr+vmvmGsMQUt9rTCgmXvYOitr4gkEypQi+5pH4AfezXRTdmDfESKWUuFkIGEPc\n2+KEVaJpE+c7xVTKKtbFDOzEcph3PMA7\n-----END PUBLIC KEY-----\n",
+          "pinPolicy": "always",
+          "touchPolicy": "always",
+          "origin": "generated",
+          "certificateMatches": false
+        }
+      }
+    },
+    {
+      "name": "Both original and successor keys sign with the changed PIN; tampering rejected",
+      "at": "2026-12-05T07:28:28.871108Z"
+    },
+    {
+      "name": "Successor on-device generation attestation verified",
+      "at": "2026-12-05T07:28:29.026769Z",
+      "evidence": {
+        "certificatePem": "-----BEGIN CERTIFICATE-----\nMIICcjCCAVqgAwIBAgIQAf3pEVpdAvXgkvTyBgCqLjANBgkqhkiG9w0BAQsFADAh\nMR8wHQYDVQQDDBZZdWJpY28gUElWIEF0dGVzdGF0aW9uMCAXDTE2MDMxNDAwMDAw\nMFoYDzIwNTIwNDE3MDAwMDAwWjAlMSMwIQYDVQQDDBpZdWJpS2V5IFBJViBBdHRl\nc3RhdGlvbiA4MzB2MBAGByqGSM49AgEGBSuBBAAiA2IABFrTcVA1NfMT/epppQHz\nr0DtYeY+vqXFY2r6/r5r5hrDEFLfa0woJl72Dora+IJBMqUIvuaR+AH3s10U3Zg3\nxEillLhZCBhD3NvihFWiaRPnO8VUyirWxQzsxHKYdzzAO6NOMEwwEQYKKwYBBAGC\nxAoDAwQDBQQDMBQGCisGAQQBgsQKAwcEBgIEATiyqTAQBgorBgEEAYLECgMIBAID\nAjAPBgorBgEEAYLECgMJBAEDMA0GCSqGSIb3DQEBCwUAA4IBAQAnP2OoCKzCAcYS\n8/LqCM5lLNQu9IE4UO7qvApYtuLCcKscrWJgAs+eugIPEWS5eF5tNs5N2QZwk8Y8\n7TEw+wUoYC38HGLJSu2S+PNQObPLBfzuZDg9FwQNCFfH/JgFlQHOoh/JAQbtieol\nty2YjDP8nj+Z8GNNRJ6Uuk/Uk19A5dblYMaLLoon1bemrE1Mjiu03nhObsAyy1xS\nfSwAMyGh4a+W0WVSrlJVmgkoVXHWBL6obvxpjh5dXjwZg2FwjdJWKtunZRT0JBCG\nSTEyS+iegmRjVVWCVbfxUK2q6L+Pzguwyo6MSfPula6pZxFMeGlmsOEn7T8P5ph0\nFVoPkkpq\n-----END CERTIFICATE-----\n",
+        "issuerPem": "-----BEGIN CERTIFICATE-----\nMIIC+jCCAeKgAwIBAgIJAPhUUgoBnzOkMA0GCSqGSIb3DQEBCwUAMCsxKTAnBgNV\nBAMMIFl1YmljbyBQSVYgUm9vdCBDQSBTZXJpYWwgMjYzNzUxMCAXDTE2MDMxNDAw\nMDAwMFoYDzIwNTIwNDE3MDAwMDAwWjAhMR8wHQYDVQQDDBZZdWJpY28gUElWIEF0\ndGVzdGF0aW9uMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv6e6aQE2\ne+ctUcC4rMKExCsF9qosRzY3NV36NfzyxwbF1kZx9Jmbwe3JhwYe6qxo3zxcxSJF\nYuy5chbl+IiZj/3EviuaEaza/T2jnoWuSYMxqjuYu+RQxQ1Hbnyu5d4E3tw5Au44\n0Ubv/FwK//RROjlBx6nuhxIZ9nomPVb57mW311lC/B9xN3OUpfbgcjs28CL7numU\nq8vkOE2pzti79PHs/RWcap2zhCrMDMbTTdDDx1WZH7I5WNfiFA7IVDADXpLcMf99\nbopvHlonfk3i96BsumyVHtP6YQPkzWIUJH/mpg77V0diY7YfgUZquL3KD92vBina\ntoBqiyGAjLs/DwIDAQABoykwJzARBgorBgEEAYLECgMDBAMFBAMwEgYDVR0TAQH/\nBAgwBgEB/wIBADANBgkqhkiG9w0BAQsFAAOCAQEAfB+BWuPnV3/nSb5tGlyDUKcz\n1LBufzqpFfYtWQif/loEBLAQI55imqb1cYibQCwwK+4fL5gkNzO4W/GdwOIwsBIi\ndh7Eh1FHP8HibqMZrSjVVuxyFcnEwLm6gDIwUiDDPOa86bl2s3fXqCA9IrYzgHML\nFpkklHrvvDYSIS3I1YjamU45IrO43LLhJcEXHJGINUeP7di/h4AdLkD8drpKYXEk\nHvPpcwRyUXwIA7xmBbtRyBkY5Boa1Jc25cjPj0Cl0eouXce5Ux4bf0kXh0zAQyvm\niV1eCHFJ+lu6nPvpeOlfsbG2h1g4W8VXS9VWYC7A7ikrGBexhFcBL0L7IYm8Ew==\n-----END CERTIFICATE-----\n",
+        "verified": true
+      }
+    },
+    {
+      "name": "P-384 private-key import, policy/fingerprint readback, signing, attestation rejection",
+      "at": "2026-12-05T07:28:31.361996Z",
+      "evidence": {
+        "slot": "84",
+        "occupied": true,
+        "algorithm": "ecdsa-p384",
+        "fingerprint": "608bf1f198bb9a077ea72d45ea89f1b9c34f037f6fd8e9808d23f9b0ec1cf2f0",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEIOsJ5TtN2/mAEnkfZc+skAQaGCqB0ky6\nu5LZi7alIA5dC5VqanJ6ocz9KuitmdhNE+A4SvMFntWUpZ23X0KGZL//vJ0ifEO8\nsntZvOGypn5agsw2p+ISVaRf23q0Alap\n-----END PUBLIC KEY-----\n",
+        "pinPolicy": "always",
+        "touchPolicy": "always",
+        "origin": "imported",
+        "certificateMatches": false
+      }
+    },
+    {
+      "name": "PIN deliberately blocked; even correct PIN rejected while blocked",
+      "at": "2026-12-05T07:28:31.422723Z",
+      "evidence": {
+        "pinDefault": false,
+        "pukDefault": false,
+        "managementKeyDefault": false,
+        "pinRetries": 0,
+        "pukRetries": 3,
+        "managementAlgorithm": "AES-256"
+      }
+    },
+    {
+      "name": "PUK recovery restored PIN retries and working hardware signing",
+      "at": "2026-12-05T07:28:34.200488Z",
+      "evidence": {
+        "pinDefault": false,
+        "pukDefault": false,
+        "managementKeyDefault": false,
+        "pinRetries": 3,
+        "pukRetries": 3,
+        "managementAlgorithm": "AES-256"
+      }
+    },
+    {
+      "name": "AES-authenticated certificate import, removal, renewal, and key preservation",
+      "at": "2026-12-05T07:28:34.657344Z",
+      "evidence": {
+        "slot": "83",
+        "occupied": true,
+        "algorithm": "ecdsa-p384",
+        "fingerprint": "754efe8343f13e52e883ce0f640405cd81932c6f137e71f4989a6ca5621f2912",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEWtNxUDU18xP96mmlAfOvQO1h5j6+pcVj\navr+vmvmGsMQUt9rTCgmXvYOitr4gkEypQi+5pH4AfezXRTdmDfESKWUuFkIGEPc\n2+KEVaJpE+c7xVTKKtbFDOzEcph3PMA7\n-----END PUBLIC KEY-----\n",
+        "pinPolicy": "always",
+        "touchPolicy": "always",
+        "origin": "generated",
+        "certificatePem": "-----BEGIN CERTIFICATE-----\nMIIBhDCCAQmgAwIBAgIIGO5K9DvHpXAwCgYIKoZIzj0EAwMwHzEdMBsGA1UEAxMU\na2V5bWFuLXF1YWxpZmljYXRpb24wHhcNMjYxMjA1MDcyNzM0WhcNMjYxMjA1MDgy\nODM0WjAfMR0wGwYDVQQDExRrZXltYW4tcXVhbGlmaWNhdGlvbjB2MBAGByqGSM49\nAgEGBSuBBAAiA2IABFrTcVA1NfMT/epppQHzr0DtYeY+vqXFY2r6/r5r5hrDEFLf\na0woJl72Dora+IJBMqUIvuaR+AH3s10U3Zg3xEillLhZCBhD3NvihFWiaRPnO8VU\nyirWxQzsxHKYdzzAO6MSMBAwDgYDVR0PAQH/BAQDAgeAMAoGCCqGSM49BAMDA2kA\nMGYCMQCtUEf972zD32Zez05l7oTCCyYpLBByTopul/dY1C5vLtuTC0frPGIz3ZOI\ndjNeEC4CMQC+uj3J7jTv4u1i6FSXXI/QJa8eChJ0/YB/xHbCCqWR2BgDOtB3GEDr\nXcoMXHDYstc=\n-----END CERTIFICATE-----\n",
+        "certificateSubject": "CN=keyman-qualification",
+        "certificateIssuer": "CN=keyman-qualification",
+        "certificateNotBefore": "2026-12-05T07:27:34Z",
+        "certificateNotAfter": "2026-12-05T08:28:34Z",
+        "certificateFingerprint": "231627a7370257718394c83713850d166b64a6dcbebe335063dd762e45a96de3",
+        "certificateMatches": true
+      }
+    },
+    {
+      "name": "AES-256 to AES-256 rotation preserved management touch-always policy",
+      "at": "2026-12-05T07:28:36.122419Z",
+      "evidence": {
+        "pinDefault": false,
+        "pukDefault": false,
+        "managementKeyDefault": false,
+        "pinRetries": 3,
+        "pukRetries": 3,
+        "managementAlgorithm": "AES-256"
+      }
+    },
+    {
+      "name": "New touch-protected management key authenticated a certificate write",
+      "at": "2026-12-05T07:28:37.732167Z"
+    },
+    {
+      "name": "Firmware gate rejected unsupported individual private-key deletion",
+      "at": "2026-12-05T07:28:37.783862Z"
+    },
+    {
+      "name": "Unrelated slots preserved; stale reset snapshot rejected",
+      "at": "2026-12-05T07:28:38.022154Z"
+    },
+    {
+      "name": "Full PIV reset erased all keys/certificates and restored working factory credentials",
+      "at": "2026-12-05T07:28:38.81431Z",
+      "evidence": {
+        "pinDefault": true,
+        "pukDefault": true,
+        "managementKeyDefault": true,
+        "pinRetries": 3,
+        "pukRetries": 3,
+        "managementAlgorithm": "3DES"
+      }
+    },
+    {
+      "name": "Fresh connection verified reset state and no stale local names",
+      "at": "2026-12-05T07:28:38.892401Z"
+    }
+  ],
+  "exclusions": [
+    "Only the recorded device/firmware and host were exercised; no power-loss or forced-disconnect qualification.",
+    "Individual private-key deletion requires firmware 5.7+ and was not physically qualified on this device."
+  ],
+  "final": {
+    "device": {
+      "reader": "Yubico YubiKey OTP+FIDO+CCID",
+      "serial": 20492969,
+      "firmware": "5.4.3"
+    },
+    "defaultAlgorithm": "ecdsa-p384",
+    "slots": [
+      {
+        "slot": "9a",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "9c",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "9d",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "9e",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "82",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "83",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "84",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "85",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "86",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "87",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "88",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "89",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8a",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8b",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8c",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8d",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8e",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "8f",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "90",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "91",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "92",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "93",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "94",
+        "occupied": false,
+        "certificateMatches": false
+      },
+      {
+        "slot": "95",
+        "occupied": false,
+        "certificateMatches": false
+      }
+    ],
+    "snapshot": "2c8cf2c079ef04763ab557e1b6c58b4ff46b1bdc91755b77e4e7bc2801fff8e9",
+    "capabilities": {
+      "deleteKey": false,
+      "aesManagement": true
+    }
+  },
+  "finalSecurity": {
+    "pinDefault": true,
+    "pukDefault": true,
+    "managementKeyDefault": true,
+    "pinRetries": 3,
+    "pukRetries": 3,
+    "managementAlgorithm": "3DES"
+  },
+  "host": {
+    "os": "darwin",
+    "architecture": "arm64",
+    "go": "go1.26.4",
+    "osRelease": "macOS 27.0.1 (26A434)"
+  }
+}
