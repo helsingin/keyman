@@ -35,7 +35,7 @@ key workflows for SSH login keys, TLS certificates, disk unlock secrets, VPN
 identity, code signing, certificate requests, and certificate inventory without
 starting from vendor-specific HSM tooling.
 
-![KeyMan management console](assets/keyman-console.png)
+![KeyMan YubiKey PIV console with device discovery, P-384 provisioning, import, and recovery](assets/keyman-yubikey-console.png)
 
 ## Quick Start
 
